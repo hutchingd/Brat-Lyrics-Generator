@@ -1,0 +1,30 @@
+kind: wasmer.io/App.v0
+name: bratlyrics
+app_id: da_R4qIGtmUGApD
+owner: magallanescc
+package: .
+env:
+  VIDEO_TTL_MS: '300000'
+  RATE_LIMIT_WINDOW_MS: '600000'
+  RATE_LIMIT_MAX: '5'
+  DOWNLOAD_RATE_LIMIT_WINDOW_MS: '60000'
+  DOWNLOAD_RATE_LIMIT_MAX: '30'
+annotations:
+  anybuild.run/config:
+    commands:
+      start: node server.js
+    edgejs_enable: true
+    edgejs_precompile: true
+    name: out
+    node_install_inputs:
+    - package.json
+    node_package_manager: npm
+    node_package_name: bratlyrics-api
+    node_remove_native_binaries: true
+    node_server: express
+    npm_version: '11'
+    extra_dependencies:
+    - ffmpeg
+  anybuild.run/provider: node
+  anybuild.run/version: 0.35.0
+  wasmer.io/version: 7.6.0

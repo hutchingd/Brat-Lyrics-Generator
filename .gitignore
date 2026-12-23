@@ -1,0 +1,9 @@
+node_modules/
+temp/
+.DS_Store
+*.log
+npm-debug.log*
+.env
+.env.*
+sample_*.mp4
+rgdwa_bratlyrics.js
